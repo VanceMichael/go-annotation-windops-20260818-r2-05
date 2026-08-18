@@ -75,6 +75,7 @@ func TestSlotCapacityAcceptsExactFit(t *testing.T) {
 }
 func TestCampaignApprovalRequiresAllPrerequisites(t *testing.T) {
 	ctx := baseline()
+	check(t).allowed(EvaluateCampaignCanBeApproved(ctx))
 	ctx.Flags["risk_assessed"] = false
 	checkDenied(t, "campaign_incomplete").denied(EvaluateCampaignCanBeApproved(ctx))
 }

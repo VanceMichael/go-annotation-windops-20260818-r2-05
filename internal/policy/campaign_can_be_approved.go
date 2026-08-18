@@ -9,7 +9,7 @@ func EvaluateCampaignCanBeApproved(ctx Context) (Result, error) {
 	if err := requireTenant(ctx, "policy.campaign_approval"); err != nil {
 		return Result{}, err
 	}
-	required := []string{"window_confirmed", "slots_booked", "budget_reviewed"}
+	required := []string{"window_confirmed", "slots_booked", "budget_reviewed", "risk_assessed"}
 	missing := make([]string, 0)
 	for _, key := range required {
 		if !ctx.Flags[key] {
